@@ -1,0 +1,94 @@
+/* Fix button padding and interactive elements */
+
+/* Button padding fixes */
+button, .btn, a[role="button"] {
+  padding: 0.75rem 1.5rem !important;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  button, .btn, a[role="button"] {
+    padding: 1rem 2rem !important;
+  }
+}
+
+/* Large buttons */
+button.btn-lg, .btn-large {
+  padding: 1rem 2.5rem !important;
+  min-height: 3rem;
+  font-size: 1.125rem;
+}
+
+/* Icon buttons */
+button[class*="w-"][class*="h-"] {
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Motion div buttons */
+motion button {
+  padding: 0.75rem 1.5rem !important;
+  min-height: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  motion button {
+    padding: 1rem 2rem !important;
+  }
+}
+
+/* Form elements */
+input, textarea {
+  padding: 0.75rem 1rem !important;
+  min-height: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  input, textarea {
+    padding: 1rem 1.25rem !important;
+    min-height: 3rem;
+  }
+}
+
+/* Link buttons */
+a[href*="mailto"], a[href*="tel"] {
+  padding: 0.75rem 1.5rem !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  a[href*="mailto"], a[href*="tel"] {
+    padding: 1rem 2rem !important;
+  }
+}
+
+/* Music player specific fixes */
+.music-player-btn {
+  padding: 0.5rem !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  min-height: auto !important;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  padding: 0.5rem !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  min-height: auto !important;
+}
+
+/* Scroll to top button */
+.scroll-top-btn {
+  padding: 0.5rem !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  min-height: auto !important;
+}

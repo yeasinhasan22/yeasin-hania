@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────── */
+:root {
+  /* Core Palette */
+  --emerald:        #1A3A2A;
+  --emerald-light:  #2C5440;
+  --emerald-muted:  #4A7A60;
+  --gold:           #C8A96E;
+  --gold-light:     #D4BA88;
+  --gold-pale:      #EDD9A8;
+  --champagne:      #F5EDD6;
+  --ivory:          #FDFAF4;
+  --ivory-warm:     #FAF6EE;
+  --rose:           #C4867A;
+  --rose-light:     #D4A09A;
+  --rose-pale:      #EDD5D2;
+  --cream:          #F8F2E8;
+  --parchment:      #EDE4D0;
+
+  /* Semantic aliases kept for Tailwind */
+  --background:     var(--ivory);
+  --foreground:     var(--emerald);
+  --sage:           var(--emerald-muted);
+  --dusty-rose:     var(--rose-light);
+  --forest:         var(--emerald);
+
+  /* Spacing scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  3.5rem;
+  --space-xl:  5rem;
+  --space-2xl: 7rem;
+}
+
+@theme inline {
+  --color-background:  var(--background);
+  --color-foreground:  var(--foreground);
+  --color-sage:        var(--sage);
+  --color-ivory:       var(--ivory);
+  --color-champagne:   var(--champagne);
+  --color-gold:        var(--gold);
+  --color-rose:        var(--rose);
+  --color-dusty-rose:  var(--dusty-rose);
+  --color-forest:      var(--forest);
+  --font-sans:         var(--font-inter);
+  --font-serif:        var(--font-playfair);
+  --font-display:      var(--font-cormorant);
+}
+
+/* ─── Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  margin:  0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color:      var(--emerald);
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  min-height: 100vh;
+  margin:  0;
+  padding: 0;
+}
+
+/* ─── Typography ─────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), 'Playfair Display', serif;
+  margin: 0;
+}
+
+/* ─── Images – prevent overflow ─────────────────────── */
+img {
+  max-width: 100%;
+  height:    auto;
+  display:   block;
+}
+
+/* ─── Inputs & Buttons ───────────────────────────────── */
+button {
+  cursor:      pointer;
+  font-family: inherit;
+  border:      none;
+  background:  none;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+a {
+  color:           inherit;
+  text-decoration: none;
+}
+
+/* ─── Layout ─────────────────────────────────────────── */
+main {
+  width:     100%;
+  max-width: 100%;
+  margin:    0;
+  padding:   0;
+}
+
+section {
+  width:     100%;
+  max-width: 100%;
+  margin:    0 auto;
+}
+
+/* ─── Section Spacing – varied by type ──────────────── */
+/* Hero / Footer: most breathing room */
+.section-hero {
+  padding: 5rem 1.5rem 4rem;
+}
+@media (min-width: 768px)  { .section-hero { padding: 7rem 2.5rem 5rem; } }
+@media (min-width: 1024px) { .section-hero { padding: 9rem 3rem   6rem; } }
+
+/* Standard content sections */
+.section-content {
+  padding: 4rem 1.5rem;
+}
+@media (min-width: 768px)  { .section-content { padding: 5.5rem 2.5rem; } }
+@media (min-width: 1024px) { .section-content { padding: 7rem   3rem;   } }
+
+/* Compact utility sections (dividers, small widgets) */
+.section-compact {
+  padding: 2rem 1.5rem;
+}
+@media (min-width: 768px) { .section-compact { padding: 2.5rem 2.5rem; } }
+
+/* Legacy helper kept for dividers in page.tsx */
+.gap-section {
+  margin-bottom: 0;
+}
+
+/* ─── Container ──────────────────────────────────────── */
+.container-centered {
+  width:         100%;
+  max-width:     80rem;
+  margin-left:   auto;
+  margin-right:  auto;
+  padding-left:  1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-centered {
+    padding-left:  2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar      { width: 8px; }
+::-webkit-scrollbar-track { background: var(--champagne); }
+::-webkit-scrollbar-thumb {
+  background:    linear-gradient(180deg, var(--gold) 0%, var(--emerald-muted) 100%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── Selection ──────────────────────────────────────── */
+::selection {
+  background-color: var(--gold-pale);
+  color:            var(--emerald);
+}
+
+/* ─── Focus ──────────────────────────────────────────── */
+:focus-visible {
+  outline:        2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ─── Glassmorphism card ─────────────────────────────── */
+.glass-card {
+  background:       rgba(253, 250, 244, 0.90);
+  backdrop-filter:  blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border:           1px solid rgba(200, 169, 110, 0.25);
+  box-shadow:       0 8px 40px rgba(26, 58, 42, 0.08),
+                    0 2px 12px rgba(200, 169, 110, 0.12);
+}
+
+/* ─── Gold text gradient ─────────────────────────────── */
+.text-gold-gradient {
+  background:              linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 50%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip:         text;
+}
+
+/* ─── Elegant divider ────────────────────────────────── */
+.divider-ornament {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             1rem;
+  padding:         1rem 0;
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content:    '';
+  flex:       1;
+  max-width:  120px;
+  height:     1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.divider-ornament::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ─── Envelope animation helpers ────────────────────── */
+.envelope-perspective {
+  perspective:      1200px;
+  perspective-origin: 50% 50%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1deg); }
+  66%       { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200, 169, 110, 0.3); }
+  50%       { box-shadow: 0 0 40px rgba(200, 169, 110, 0.6), 0 0 60px rgba(200, 169, 110, 0.2); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.06); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.04); }
+  70%       { transform: scale(1); }
+}
+
+.animate-float       { animation: float-gentle 6s ease-in-out infinite; }
+.animate-pulse-glow  { animation: pulse-glow  3s ease-in-out infinite; }
+.animate-heartbeat   { animation: heartbeat   2s ease-in-out infinite; }
